@@ -5,15 +5,16 @@ const render = (options) => {
   // options.setGlobalState({user: {name: ''}}) 改变全局的数据
   // options.onGlobalStateChange 监听全局数据的变化
 
+  const container = options.container ? options.container : document;
   
-  document.querySelector('#current-env').innerHTML = 'qiankun'
+  container.querySelector('#current-env').innerHTML = 'qiankun'
   const globalState = options.getGlobalState()
 
   // 展示基座下发的状态
   const node = document.createElement('div')
   node.innerHTML = `基座下发的globalState： <code>${JSON.stringify(globalState)}</code>。<a target="_blank" href="${window.__INJECTED_PUBLIC_PATH_BY_QIANKUN__}">打开独立运行环境</a>`
 
-  document.querySelector('.container').appendChild(node)
+  container.appendChild(node)
 
   return Promise.resolve();
 };

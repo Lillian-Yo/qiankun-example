@@ -8,9 +8,14 @@
       <ul class="sub-apps">
         <li v-for="item in microApps" :class="{active: item.activeRule === current}" :key="item.name" @click="goto(item)">{{ item.name }}</li>
       </ul>
+      <!-- <a href="javascript:void(0)" @click="goto({activeRule: '/iframe-sub-app'})">iframe子应用</a> -->
+      <a href="javascript:void(0)" @click="goto({activeRule: '/micro-app'})">micro-app子应用</a>
       <div class="userinfo">主应用的state：{{ JSON.stringify(state) }}</div>
     </div>
     <div id="subapp-viewport"></div>
+    <!-- <span v-if="current === '/iframe-sub-app'">{{ current }}</span>
+    <iframe-sub-app v-if="current === '/iframe-sub-app'" /> -->
+    <micro-app v-if="current === '/micro-app'" />
   </div>
 </template>
 
@@ -18,8 +23,12 @@
 import NProgress from 'nprogress'
 import microApps from './micro-app'
 import store from '@/store'
+// import IframeSubApp from './iframe-sub-app.vue'
+import MicroApp from './micro-app.vue'
+
 export default {
   name: 'App',
+  components: { MicroApp },
   data () {
     return {
       isLoading: true,
@@ -47,7 +56,6 @@ export default {
       }
     }
   },
-  components: {},
   methods: {
     goto (item) {
       history.pushState(null, item.activeRule, item.activeRule)
@@ -55,9 +63,9 @@ export default {
     },
     bindCurrent () {
       const path = window.location.pathname
-      if (this.microApps.findIndex(item => item.activeRule === path) >= 0) {
-        this.current = path
-      }
+      // if (this.microApps.findIndex(item => item.activeRule === path) >= 0) {
+      this.current = path
+      // }
     },
     listenRouterChange () {
       const _wr = function (type) {

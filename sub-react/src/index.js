@@ -9,10 +9,13 @@ import * as serviceWorker from './serviceWorker';
 
 
 
-function render() {
+function render(props = {}) {
+  const { container } = props;
   ReactDOM.render(
     <App />,
-    document.getElementById('root')
+    container
+      ? container.querySelector('#root')
+      : document.getElementById('root')
   );
 }
 
@@ -37,13 +40,18 @@ export async function mount(props) {
   // props.setGlobalState({user: {name: ''}}) 改变全局的数据
 
   // props.onGlobalStateChange 监听全局数据的变化
-  render();
+  render(props);
 }
 /**
  * 应用每次 切出/卸载 会调用的方法，通常在这里我们会卸载微应用的应用实例
  */
-export async function unmount() {
-  ReactDOM.unmountComponentAtNode(document.getElementById('root'));
+export async function unmount(props) {
+  const { container } = props;
+  ReactDOM.unmountComponentAtNode(
+    container
+      ? container.querySelector('#root')
+      : document.getElementById('root')
+  );
 }
 /**
  * 可选生命周期钩子，仅使用 loadMicroApp 方式加载微应用时生效

@@ -3,18 +3,24 @@ import store from './store'
 const microApps = [
   {
     name: 'sub-vue',
-    entry: process.env.VUE_APP_SUB_VUE,
+    entry: 'http://localhost:8081',
     activeRule: '/sub-vue'
   },
   {
     name: 'sub-react',
-    entry: process.env.VUE_APP_SUB_REACT,
+    entry: 'http://localhost:3000',
     activeRule: '/sub-react'
   },
   {
     name: 'sub-html',
-    entry: process.env.VUE_APP_SUB_HTML,
+    entry: 'http://localhost:8082',
     activeRule: '/sub-html'
+  },
+  {
+    name: 'sub-vite-react',
+    entry: 'http://localhost:7766',
+    activeRule: '/sub-vite-react',
+    cssIsolation: true
   }
 ]
 
